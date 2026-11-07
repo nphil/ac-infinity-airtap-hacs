@@ -283,6 +283,16 @@ class ConnectionSensor(ACInfinitySensor):
         self.async_write_ha_state()
 
     @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Opt in to in-place entity_id changes (Home Assistant 2026.11+).
+
+        Nothing this entity subscribes to is keyed on its own entity_id (the
+        allocation callback and hold-status listener are per device), so a
+        rename must leave both, and the BLE link behind them, untouched.
+        """
+        super().async_entity_id_changed(old_entity_id)
+
+    @callback
     def _update_attrs(self) -> None:
         """Handle updating _attr values."""
         connected = self._device.is_connected
@@ -357,6 +367,15 @@ class ConditionedAirSensor(ACInfinitySensor, RestoreSensor):
                 )
             )
             self._async_action(self.hass.states.get(thermostat))
+
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Opt in to in-place entity_id changes (Home Assistant 2026.11+).
+
+        The thermostat subscription is keyed on the thermostat's entity_id,
+        not on this sensor's, so there is nothing to re-key.
+        """
+        super().async_entity_id_changed(old_entity_id)
 
     @callback
     def _async_action(self, state: State | None) -> None:
