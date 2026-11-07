@@ -115,3 +115,17 @@ fakes on the instance; real command construction and state-commit logic runs.
 pip install -r requirements_test.txt
 python -m pytest tests/ -q
 ```
+
+## 1.9.4 — real Home Assistant suite and weekly compatibility run
+
+- `tests_ha/` — a small suite that runs against real Home Assistant (the
+  `pytest-homeassistant` harness that ships with core), with only the Bluetooth
+  link faked. It checks that every platform still produces the one device, that
+  renaming an entity keeps the held BLE link and its state (2026.11 changes the
+  entity id in place), that no entity class forces a remove-and-add on rename,
+  and that the options form carries its `step_id`. Run it with
+  `pytest -c tests_ha/pytest.ini`; keep it separate from `tests/`, which fakes
+  Home Assistant.
+- `.github/workflows/ha-compat.yml` — runs `tests_ha/` on the stable and the
+  beta Home Assistant on every push and every Monday, so a breaking release is
+  noticed about a week before it reaches the house.
