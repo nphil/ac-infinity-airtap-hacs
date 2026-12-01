@@ -29,8 +29,10 @@ ADDRESS = "AA:BB:CC:DD:EE:FF"
 @pytest.fixture(autouse=True)
 def _enable_custom_integrations(request: pytest.FixtureRequest) -> None:
     """The old harness needs this fixture; the 2026.11 one enables them itself."""
-    if "enable_custom_integrations" in request._fixturemanager._arg2fixturedefs:
+    try:
         request.getfixturevalue("enable_custom_integrations")
+    except pytest.FixtureLookupError:
+        pass
 
 
 def airtap_service_data() -> dict:
