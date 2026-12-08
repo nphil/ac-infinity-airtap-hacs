@@ -267,7 +267,10 @@ def make_affinity_client_class(
 
         backend = _default_pick(self, manager, address)
         if on_choice is not None:
-            on_choice(getattr(backend.scanner, "name", "?"), False)
+            on_choice(
+                getattr(backend.scanner, "name", "?"),
+                scanner_matches(getattr(backend, "scanner", None), preferred),
+            )
         if on_selected is not None:
             on_selected(backend.scanner)
         return backend
