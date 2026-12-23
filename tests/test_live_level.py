@@ -30,7 +30,7 @@ CAPTURES = [
         "1eff0209030c0000065700000000271000a2",
         10,
         2,
-        "nphil's Office: ON mode, stored ON level 10",
+        "Nphil's Office: ON mode, stored ON level 10",
     ),
     (
         "1eff0209030c0000052a0000000027100082",
